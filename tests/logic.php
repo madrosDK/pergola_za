@@ -32,3 +32,12 @@ $s=Pergola::ClearRainState(['lock'=>true,'dry'=>10,'snapshot'=>[1=>30],'restore'
 check($s===['thermal'=>true],'Clear stale rain state without restoring invalid snapshot');
 [$t,$w,$s,$status]=Pergola::Plan(2,24,10,null,$now,$p,$d,$c,[]);check($s['lock'] && str_contains($status,'nicht verfügbar'),'Sensor fault uses protective state');
 [$t,$w,$s,$status]=Pergola::Plan(2,24,10,Pergola::DecodeRain(0,null,false),$now,$p,$d,$c,Pergola::ClearRainState($s));check(!$s['lock']&&$t==[1=>95],'No sensor does not block summer automation');
+check(Pergola::MotionDirection(10,70)===2,'Motion closing');
+check(Pergola::MotionDirection(70,10)===0,'Motion opening');
+check(Pergola::MotionDirection(10,10)===1,'Motion same position');
+$m=['dir'=>2,'until'=>120,'seen'=>false,'started'=>0];
+check(Pergola::MotionStep($m,1,false,10)['dir']===2,'Old stop does not reset new motion');
+check(Pergola::MotionStep($m,1,true,10)['dir']===1,'New stop resets motion');
+$m2=Pergola::MotionStep($m,2,false,10);
+check(Pergola::MotionStep($m2,1,false,11)['dir']===1,'Moving then stopped');
+check(Pergola::MotionStep($m,2,false,120)['dir']===1,'Maximum display duration');

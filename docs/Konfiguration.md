@@ -29,3 +29,6 @@ Je Antrieb wird eine direkt untergeordnete Dummy-Instanz mit nativen Bedieneleme
 
 ### Regen und manuelle Fahrt ab v1.0.12
 Ohne zugeordneten Regensensor ist der Regenschutz deaktiviert; die vorherige Regensperre wird verworfen. Bei einer zugeordneten, aber ungültigen Regenvariable bleibt der Schutz aktiv und der Fehler wird angezeigt. Bei XComfort wird die kalibrierte Fahrzeit durch TSA_MoveShutter berechnet. Die angezeigte Istposition ist die ReceiverVariable. Eine hardwareseitige Windsperre wird nicht aufgehoben.
+
+### Fahrtrichtungsanzeige ab v1.0.13
+XComfort: Öffnen und Schließen werden während einer Fahrt grün markiert. Stop wird bei Stillstand, nach Stop-Rückmeldung oder nach Ablauf der eingestellten maximalen Fahrdauer angezeigt. Die maximale Fahrdauer begrenzt hier die Anzeige, nicht die Motorlaufzeit. Ausgangsstatus und Sperrgrund werden nicht mehr verlinkt; die Aktorsicherheit bleibt unverändert.

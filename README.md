@@ -19,3 +19,6 @@ Native WebFront-Bedienelemente verwenden das WebFront-Design. Funktionsnamen sin
 
 ### Antriebsbedienung
 Je Antrieb wird eine direkt untergeordnete Dummy-Instanz mit nativen Bedienelementen erstellt. XComfort verwendet TSA_Up, TSA_Down, TSA_Stop, TSA_MoveShutter und TSA_Level. Die Rückmeldung wird zusätzlich als Link angezeigt. Die Schrift folgt der Visualisierung. Vor Fahrbefehlen wird die Versorgung geprüft.
+
+### Fahrtrichtungsanzeige ab v1.0.13
+XComfort: Öffnen und Schließen werden während einer Fahrt grün markiert. Stop wird bei Stillstand, nach Stop-Rückmeldung oder nach Ablauf der eingestellten maximalen Fahrdauer angezeigt. Die maximale Fahrdauer begrenzt hier die Anzeige, nicht die Motorlaufzeit. Ausgangsstatus und Sperrgrund werden nicht mehr verlinkt; die Aktorsicherheit bleibt unverändert.

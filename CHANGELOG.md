@@ -1,3 +1,10 @@
+## v1.0.13
+
+- Solltemperatur außen ohne Funktionszusatz.
+- Ausgangsstatus und Sicherheits-/Sperrgrund aus der Antriebsanzeige entfernt; vorhandene Links werden bereinigt, Originalvariablen bleiben erhalten.
+- XComfort: Bedienung zeigt Stop bzw. die Fahrtrichtung in Grün, auch bei Positionsfahrten. Rückmeldung und maximale Fahrdauer begrenzen die Anzeige.
+- Separater Anzeige-Timer (1 s), Rückmeldungen über TransmitterVariable und Ausgangsstatus.
+
 ## v1.0.12
 
 - Nicht konfigurierter Regensensor deaktiviert den Regenschutz; alte Regensperre und Regen-Snapshot werden verworfen.

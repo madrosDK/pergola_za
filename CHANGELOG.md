@@ -1,3 +1,11 @@
+## v1.0.10
+
+- Native Bedienung je Antrieb in direkt untergeordneten Dummy-Instanzen statt passiver HTML-Übersicht.
+- XComfort: direkte Fahrbefehle und Positionsabfrage über TSA-Schnittstelle; externe Rückmeldung verlinkt.
+- Funktionsnamen bestehender Sollwertvariablen explizit aktualisiert.
+- Manuelle Versorgungseinschaltung begrenzt; alte Visualisierungsobjekte bereinigt.
+- Native Bedienelemente folgen dem Design der Visualisierung.
+
 # Changelog
 
 ## v1.0.9

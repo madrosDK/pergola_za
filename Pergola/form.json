@@ -295,16 +295,8 @@
       "caption": "Visualisierung",
       "items": [
         {
-          "type": "NumberSpinner",
-          "name": "FontSize",
-          "caption": "Schriftgröße Antriebsübersicht (Tahoma)",
-          "minimum": 8,
-          "maximum": 30,
-          "suffix": " px"
-        },
-        {
           "type": "Label",
-          "caption": "Native WebFront-Bedienelemente verwenden die Schrift des WebFront-Designs."
+          "caption": "Antriebe werden als native WebFront-Bedienelemente angezeigt. Schriftart und Größe folgen der Visualisierung."
         }
       ]
     }

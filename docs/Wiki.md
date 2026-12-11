@@ -8,3 +8,7 @@ Simulation: Einstellungen übernehmen, Werte wählen, Simulation starten, dann A
 Alle Antriebe werden in einer Liste gepflegt. Funktion 1 (Kälteschutz), Funktion 2 (Belüftung), Sommer und Regenschutz je Saison sind unabhängig aktivierbar. Je Funktion sind eigene Zielpositionen einstellbar. Bei Doppelzuordnung hat aktiver Kälteschutz Vorrang, ansonsten Funktion 2. Alte Gruppen werden bis zum Speichern der neuen Liste übernommen.
 
 Die Temperaturhysterese ist im Konfigurationsformular unter „Winterfunktion – Hysterese“ einstellbar (±0,1 bis ±10,0 °C, Standard ±0,5 °C). Sie gilt für alle drei Temperatursollwerte im Winter sowie für die Simulation.
+
+
+### Antriebsbedienung
+Je Antrieb wird eine direkt untergeordnete Dummy-Instanz mit nativen Bedienelementen erstellt. XComfort verwendet TSA_Up, TSA_Down, TSA_Stop, TSA_MoveShutter und TSA_Level. Die Rückmeldung wird zusätzlich als Link angezeigt. Die Schrift folgt der Visualisierung. Vor Fahrbefehlen wird die Versorgung geprüft.

@@ -15,3 +15,7 @@ Die Temperaturhysterese ist im Konfigurationsformular unter „Winterfunktion �
 
 ### Visualisierung
 Die Antriebsübersicht verwendet Tahoma (Standard 12 px, 8–30 px). Native WebFront-Bedienelemente verwenden das WebFront-Design. Funktionsnamen sind im Formular einstellbar.
+
+
+### Antriebsbedienung
+Je Antrieb wird eine direkt untergeordnete Dummy-Instanz mit nativen Bedienelementen erstellt. XComfort verwendet TSA_Up, TSA_Down, TSA_Stop, TSA_MoveShutter und TSA_Level. Die Rückmeldung wird zusätzlich als Link angezeigt. Die Schrift folgt der Visualisierung. Vor Fahrbefehlen wird die Versorgung geprüft.

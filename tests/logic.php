@@ -6,7 +6,8 @@ $d=[];foreach(['1'=>'inside','2'=>'outside','3'=>'roof'] as $k=>$g)$d[$k]=['grou
 $c=['inside'=>15,'outside'=>5,'vent'=>22,'close'=>32400,'open'=>72000,'winter'=>15,'summer'=>30];$p=[1=>0,2=>0,3=>0];$now=strtotime('2026-12-11 12:00');
 [$t,$w,$s]=Pergola::Plan(1,10,0,false,$now,$p,$d,$c,[]);check($t==[1=>100,2=>100,3=>100],'Winter cold');
 [$t,$w,$s]=Pergola::Plan(1,24,0,false,$now,$p,$d,$c,[]);check($t==[1=>0,2=>100,3=>0],'Winter ventilation');
-[$t,$w,$s]=Pergola::Plan(2,24,10,false,$now,$p,$d,$c,[]);check($t==[1=>95],'Summer time');
+[$t,$w,$s]=Pergola::Plan(2,24,10,false,$now,$p,$d,$c,[]);check($t===[],'Summer activation does not move');
+[$t,$w,$s]=Pergola::Plan(2,24,10,false,strtotime('2026-12-11 20:00'),$p,$d,$c,$s);check($t==[1=>0],'Next summer opening time');
 [$t,$w,$s]=Pergola::Plan(2,24,10,true,$now,$p,$d,$c,[]);check(count($t)===3&&$s['lock'],'Rain closes summer');
 [$t,$w,$s]=Pergola::Plan(2,24,10,false,$now+60,[1=>100,2=>100,3=>100],$d,$c,$s);check($s['lock'],'Dry starts');
 [$t,$w,$s]=Pergola::Plan(2,24,10,false,$now+60+1799,[1=>100,2=>100,3=>100],$d,$c,$s);check($s['lock'],'Before release');
@@ -31,7 +32,7 @@ check(Pergola::DecodeRain(123,true,false)===true && Pergola::DecodeRain(123,true
 $s=Pergola::ClearRainState(['lock'=>true,'dry'=>10,'snapshot'=>[1=>30],'restore'=>[1=>40],'thermal'=>true]);
 check($s===['thermal'=>true],'Clear stale rain state without restoring invalid snapshot');
 [$t,$w,$s,$status]=Pergola::Plan(2,24,10,null,$now,$p,$d,$c,[]);check($s['lock'] && str_contains($status,'nicht verfügbar'),'Sensor fault uses protective state');
-[$t,$w,$s,$status]=Pergola::Plan(2,24,10,Pergola::DecodeRain(0,null,false),$now,$p,$d,$c,Pergola::ClearRainState($s));check(!$s['lock']&&$t==[1=>95],'No sensor does not block summer automation');
+[$t,$w,$s,$status]=Pergola::Plan(2,24,10,Pergola::DecodeRain(0,null,false),$now,$p,$d,$c,Pergola::ClearRainState($s));check(!$s['lock']&&$t===[],'No sensor and no elapsed summer command');
 check(Pergola::MotionDirection(10,70)===2,'Motion closing');
 check(Pergola::MotionDirection(70,10)===0,'Motion opening');
 check(Pergola::MotionDirection(10,10)===1,'Motion same position');
@@ -41,3 +42,16 @@ check(Pergola::MotionStep($m,1,true,10)['dir']===1,'New stop resets motion');
 $m2=Pergola::MotionStep($m,2,false,10);
 check(Pergola::MotionStep($m2,1,false,11)['dir']===1,'Moving then stopped');
 check(Pergola::MotionStep($m,2,false,120)['dir']===1,'Maximum display duration');
+
+$before=strtotime('2026-12-11 08:59:59');
+[$t,$w,$s]=Pergola::Plan(2,null,null,false,$before,$p,$d,$c,[]);check($t===[],'Before closing activation');
+[$t,$w,$s]=Pergola::Plan(2,null,null,false,$before+1,$p,$d,$c,$s);check($t==[1=>95],'Closing boundary');
+[$t,$w,$s]=Pergola::Plan(2,null,null,false,$before+16,$p,$d,$c,$s);check($t==[1=>95],'Pending target survives timer');
+[$t,$w,$s]=Pergola::Plan(1,24,10,false,$before+17,$p,$d,$c,$s);
+[$t,$w,$s]=Pergola::Plan(2,null,null,false,$before+18,$p,$d,$c,$s);check($t===[],'Reactivation within closing interval');
+[$t,$w,$s]=Pergola::Plan(2,null,null,true,$before+19,$p,$d,$c,$s);check(count($t)===3&&$s['lock'],'Rain overrides waiting');
+$c2=$c;$c2['close']=72000;$c2['open']=32400;
+[$t,$w,$s]=Pergola::Plan(2,null,null,false,strtotime('2026-12-11 23:59'),$p,$d,$c2,[]);check($t===[],'Overnight activation');
+[$t,$w,$s]=Pergola::Plan(2,null,null,false,strtotime('2026-12-12 00:01'),$p,$d,$c2,$s);check($t===[],'Midnight no extra command');
+[$t,$w,$s]=Pergola::Plan(2,null,null,false,strtotime('2026-12-12 09:00'),$p,$d,$c2,$s);check($t==[1=>0],'Overnight opening boundary');
+$c2['close']=36000;[$t,$w,$s]=Pergola::Plan(2,null,null,false,strtotime('2026-12-12 11:00'),$p,$d,$c2,$s);check($t===[],'Changing schedule arms next event');

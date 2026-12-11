@@ -1,3 +1,9 @@
+## v1.0.14
+
+- Sommerautomatik wartet beim Aktivieren auf die nächste Schaltzeit; keine nachträgliche Fahrt für bereits verstrichene Zeiten.
+- Änderung der Sommerzeiten aktiviert den nächsten Schaltzeitpunkt ohne sofortige Fahrt. Regenschutz bleibt sofort wirksam.
+- Planungszustand und Tests für Moduswechsel, Mitternacht und Schaltzeit ergänzt.
+
 ## v1.0.13
 
 - Solltemperatur außen ohne Funktionszusatz.

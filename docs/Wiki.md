@@ -15,3 +15,6 @@ Je Antrieb wird eine direkt untergeordnete Dummy-Instanz mit nativen Bedieneleme
 
 ### Fahrtrichtungsanzeige ab v1.0.13
 XComfort: Öffnen und Schließen werden während einer Fahrt grün markiert. Stop wird bei Stillstand, nach Stop-Rückmeldung oder nach Ablauf der eingestellten maximalen Fahrdauer angezeigt. Die maximale Fahrdauer begrenzt hier die Anzeige, nicht die Motorlaufzeit. Ausgangsstatus und Sperrgrund werden nicht mehr verlinkt; die Aktorsicherheit bleibt unverändert.
+
+### Sommerzeitsteuerung ab v1.0.14
+Beim Aktivieren der Sommerautomatik oder Ändern der Sommerzeiten bleiben die Antriebe zunächst unverändert. Erst die nächste Schaltzeit löst die zugehörige Fahrt aus. Regenschutz bleibt sofort wirksam. Der Zeitplan wird über Mitternacht hinweg berücksichtigt. Gleiche Öffnungs- und Schließzeiten deaktivieren die Sommerzeitfahrt.

@@ -1,0 +1,9 @@
+# Konfiguration
+1. Bibliothek in IP-Symcon installieren, Instanz Pergola anlegen. Modus zunächst Aus lassen.
+2. Versorgung: boolesche Aktionsvariable und möglichst echte Rückmeldung wählen. Versorgung wird nie ausgeschaltet. Vor jeder Fahrt wird EIN geprüft. Vorlauf standardmäßig 2 Sekunden.
+3. Temperaturvariablen in °C, Regen als Boolean (true = Regen, optional invertierbar).
+4. Innen-/Außenmarkisen in Listen hinzufügen. Jede Aktionsvariable nur einmal verwenden. Rückmeldung möglichst tatsächliche Position; ohne separate Rückmeldung wird Aktionsvariable gelesen. Positionen 0–100; bei boolescher Auf/Zu-Steuerung 0/1 verwenden, Richtung entsprechend konfigurieren. Innen Süd: Wärmeschutz ja, Lüftung nein. Übrige Innenmarkisen Lüftung ja; Außenmarkisen Wärmeschutz ja. Sommerzeit bei Innenmarkisen aktivieren. Lamellendach separat zuordnen.
+5. Regenfreigabe in 15-Minuten-Schritten je Modus. Einstellungen übernehmen.
+6. Sollwerte und Zeiten in der Visualisierung einstellen. Simulation vor Aktivierung durchführen. Im Modus Aus werden keine neuen Befehle gesendet.
+
+Keine Windschutzfunktion; vorhandene hardwareseitige Schutzfunktionen und Herstellergrenzen müssen unabhängig erhalten bleiben. Aktionsvariable muss RequestAction unterstützen. Bei reinen Impuls-/Tasteraktoren ist ein vorgeschalteter Adapter für Zielzustände notwendig.

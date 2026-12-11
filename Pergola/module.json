@@ -1,0 +1,14 @@
+{
+  "id": "{8DD74B48-F783-4350-9BD3-80C3C0ED37D8}",
+  "name": "Pergola",
+  "type": 3,
+  "vendor": "",
+  "aliases": [
+    "Belüftungssteuerung Pergola"
+  ],
+  "parentRequirements": [],
+  "childRequirements": [],
+  "implemented": [],
+  "prefix": "PERGOLA",
+  "url": ""
+}

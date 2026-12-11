@@ -1,0 +1,501 @@
+{
+  "elements": [
+    {
+      "type": "ExpansionPanel",
+      "caption": "Versorgung und Sensoren",
+      "items": [
+        {
+          "type": "SelectVariable",
+          "name": "Supply",
+          "caption": "Versorgungsaktor (Boolean)"
+        },
+        {
+          "type": "SelectVariable",
+          "name": "SupplyFeedback",
+          "caption": "Versorgungsrückmeldung (optional)"
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "SupplyDelay",
+          "caption": "Vorlauf (Sekunden)",
+          "minimum": 0,
+          "maximum": 60,
+          "stepSize": 1
+        },
+        {
+          "type": "SelectVariable",
+          "name": "InsideTemp",
+          "caption": "Temperatur innen"
+        },
+        {
+          "type": "SelectVariable",
+          "name": "OutsideTemp",
+          "caption": "Temperatur außen"
+        },
+        {
+          "type": "SelectVariable",
+          "name": "Rain",
+          "caption": "Regensensor"
+        },
+        {
+          "type": "CheckBox",
+          "name": "RainInvert",
+          "caption": "Regensignal invertieren"
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Innenmarkisen",
+      "items": [
+        {
+          "type": "List",
+          "name": "Inside",
+          "caption": "Innenmarkisen",
+          "add": true,
+          "delete": true,
+          "rowCount": 6,
+          "columns": [
+            {
+              "name": "name",
+              "caption": "Name",
+              "width": "130px",
+              "add": "Markise",
+              "edit": {
+                "type": "ValidationTextBox"
+              }
+            },
+            {
+              "name": "enabled",
+              "caption": "Aktiv",
+              "width": "60px",
+              "add": true,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "action",
+              "caption": "Aktionsvariable",
+              "width": "180px",
+              "add": 0,
+              "edit": {
+                "type": "SelectVariable"
+              }
+            },
+            {
+              "name": "feedback",
+              "caption": "Rückmeldung",
+              "width": "180px",
+              "add": 0,
+              "edit": {
+                "type": "SelectVariable"
+              }
+            },
+            {
+              "name": "binary",
+              "caption": "Nur Auf/Zu",
+              "width": "90px",
+              "add": false,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "open",
+              "caption": "Auf",
+              "width": "65px",
+              "add": 0,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "closed",
+              "caption": "Zu",
+              "width": "65px",
+              "add": 100,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "summer",
+              "caption": "Sommer",
+              "width": "75px",
+              "add": 95,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "thermal",
+              "caption": "Wärmeschutz",
+              "width": "100px",
+              "add": false,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "vent",
+              "caption": "Lüftung",
+              "width": "85px",
+              "add": true,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "timed",
+              "caption": "Sommerzeit",
+              "width": "90px",
+              "add": true,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "timeout",
+              "caption": "Fahrzeit (s)",
+              "width": "100px",
+              "add": 120,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 15,
+                "maximum": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "Label",
+          "caption": "Süd: Wärmeschutz aktiv, Lüftung aus. Auf/Zu: Werte 0 und 1 verwenden."
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Außenmarkisen",
+      "items": [
+        {
+          "type": "List",
+          "name": "Outside",
+          "caption": "Außenmarkisen",
+          "add": true,
+          "delete": true,
+          "rowCount": 6,
+          "columns": [
+            {
+              "name": "name",
+              "caption": "Name",
+              "width": "130px",
+              "add": "Markise",
+              "edit": {
+                "type": "ValidationTextBox"
+              }
+            },
+            {
+              "name": "enabled",
+              "caption": "Aktiv",
+              "width": "60px",
+              "add": true,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "action",
+              "caption": "Aktionsvariable",
+              "width": "180px",
+              "add": 0,
+              "edit": {
+                "type": "SelectVariable"
+              }
+            },
+            {
+              "name": "feedback",
+              "caption": "Rückmeldung",
+              "width": "180px",
+              "add": 0,
+              "edit": {
+                "type": "SelectVariable"
+              }
+            },
+            {
+              "name": "binary",
+              "caption": "Nur Auf/Zu",
+              "width": "90px",
+              "add": false,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "open",
+              "caption": "Auf",
+              "width": "65px",
+              "add": 0,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "closed",
+              "caption": "Zu",
+              "width": "65px",
+              "add": 100,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "summer",
+              "caption": "Sommer",
+              "width": "75px",
+              "add": 95,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "thermal",
+              "caption": "Wärmeschutz",
+              "width": "100px",
+              "add": true,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "vent",
+              "caption": "Lüftung",
+              "width": "85px",
+              "add": false,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "timed",
+              "caption": "Sommerzeit",
+              "width": "90px",
+              "add": false,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "timeout",
+              "caption": "Fahrzeit (s)",
+              "width": "100px",
+              "add": 120,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 15,
+                "maximum": 600
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Lamellendach",
+      "items": [
+        {
+          "type": "SelectVariable",
+          "name": "RoofAction",
+          "caption": "Aktionsvariable"
+        },
+        {
+          "type": "SelectVariable",
+          "name": "RoofFeedback",
+          "caption": "Rückmeldung"
+        },
+        {
+          "type": "CheckBox",
+          "name": "RoofBinary",
+          "caption": "Nur Auf/Zu"
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "RoofOpen",
+          "caption": "Wert geöffnet",
+          "minimum": 0,
+          "maximum": 100,
+          "stepSize": 1
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "RoofClosed",
+          "caption": "Wert geschlossen",
+          "minimum": 0,
+          "maximum": 100,
+          "stepSize": 1
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "RoofTimeout",
+          "caption": "Fahrzeit (s)",
+          "minimum": 15,
+          "maximum": 600,
+          "stepSize": 1
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Regenschutz",
+      "items": [
+        {
+          "type": "NumberSpinner",
+          "name": "WinterDry",
+          "caption": "Winter: trocken (Minuten)",
+          "minimum": 15,
+          "maximum": 1440,
+          "stepSize": 15
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "SummerDry",
+          "caption": "Sommer: trocken (Minuten)",
+          "minimum": 15,
+          "maximum": 1440,
+          "stepSize": 15
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "ExpansionPanel",
+      "caption": "Simulation / Funktionstest",
+      "items": [
+        {
+          "type": "Label",
+          "caption": "Nur Simulation, keine realen Fahrbefehle. Einstellungen vorher übernehmen."
+        },
+        {
+          "type": "Select",
+          "name": "SimMode",
+          "caption": "Modus",
+          "options": [
+            {
+              "caption": "Aus",
+              "value": 0
+            },
+            {
+              "caption": "Winter",
+              "value": 1
+            },
+            {
+              "caption": "Sommer",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "SimInside",
+          "caption": "Innen (°C)",
+          "minimum": -40,
+          "maximum": 70,
+          "stepSize": 0.5
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "SimOutside",
+          "caption": "Außen (°C)",
+          "minimum": -40,
+          "maximum": 70,
+          "stepSize": 0.5
+        },
+        {
+          "type": "CheckBox",
+          "name": "SimRain",
+          "caption": "Regen"
+        },
+        {
+          "type": "CheckBox",
+          "name": "SimPower",
+          "caption": "Versorgung EIN"
+        },
+        {
+          "type": "ValidationTextBox",
+          "name": "SimClock",
+          "caption": "Startzeit HH:MM"
+        },
+        {
+          "type": "Button",
+          "caption": "Simulation starten / zurücksetzen",
+          "onClick": "IPS_RequestAction($id, \"Simulation\", json_encode([\"op\"=>\"reset\",\"mode\"=>$SimMode,\"inside\"=>$SimInside,\"outside\"=>$SimOutside,\"rain\"=>$SimRain,\"power\"=>$SimPower,\"clock\"=>$SimClock,\"advance\"=>0]));"
+        },
+        {
+          "type": "Button",
+          "caption": "Auswerten",
+          "onClick": "IPS_RequestAction($id, \"Simulation\", json_encode([\"op\"=>\"step\",\"mode\"=>$SimMode,\"inside\"=>$SimInside,\"outside\"=>$SimOutside,\"rain\"=>$SimRain,\"power\"=>$SimPower,\"clock\"=>$SimClock,\"advance\"=>0]));"
+        },
+        {
+          "type": "Button",
+          "caption": "+15 Minuten",
+          "onClick": "IPS_RequestAction($id, \"Simulation\", json_encode([\"op\"=>\"step\",\"mode\"=>$SimMode,\"inside\"=>$SimInside,\"outside\"=>$SimOutside,\"rain\"=>$SimRain,\"power\"=>$SimPower,\"clock\"=>$SimClock,\"advance\"=>15]));"
+        },
+        {
+          "type": "Button",
+          "caption": "+60 Minuten",
+          "onClick": "IPS_RequestAction($id, \"Simulation\", json_encode([\"op\"=>\"step\",\"mode\"=>$SimMode,\"inside\"=>$SimInside,\"outside\"=>$SimOutside,\"rain\"=>$SimRain,\"power\"=>$SimPower,\"clock\"=>$SimClock,\"advance\"=>60]));"
+        },
+        {
+          "type": "Label",
+          "name": "SimStatus",
+          "caption": "Noch keine Simulation"
+        },
+        {
+          "type": "List",
+          "name": "SimResult",
+          "caption": "Ergebnis",
+          "rowCount": 8,
+          "add": false,
+          "delete": false,
+          "columns": [
+            {
+              "name": "device",
+              "caption": "Gerät",
+              "width": "180px"
+            },
+            {
+              "name": "actual",
+              "caption": "Ist",
+              "width": "80px"
+            },
+            {
+              "name": "target",
+              "caption": "Ziel",
+              "width": "80px"
+            },
+            {
+              "name": "reason",
+              "caption": "Grund",
+              "width": "250px"
+            }
+          ],
+          "values": []
+        }
+      ]
+    }
+  ]
+}

@@ -5,14 +5,9 @@
       "caption": "Versorgung und Sensoren",
       "items": [
         {
-          "type": "SelectVariable",
-          "name": "Supply",
-          "caption": "Versorgungsaktor (Boolean)"
-        },
-        {
-          "type": "SelectVariable",
-          "name": "SupplyFeedback",
-          "caption": "Versorgungsrückmeldung (optional)"
+          "type": "SelectInstance",
+          "name": "SupplyInstance",
+          "caption": "Versorgungsaktor (Instanz)"
         },
         {
           "type": "NumberSpinner",
@@ -75,21 +70,12 @@
               }
             },
             {
-              "name": "action",
-              "caption": "Aktionsvariable",
-              "width": "180px",
+              "name": "instance",
+              "caption": "Aktorinstanz",
+              "width": "240px",
               "add": 0,
               "edit": {
-                "type": "SelectVariable"
-              }
-            },
-            {
-              "name": "feedback",
-              "caption": "Rückmeldung",
-              "width": "180px",
-              "add": 0,
-              "edit": {
-                "type": "SelectVariable"
+                "type": "SelectInstance"
               }
             },
             {
@@ -211,21 +197,12 @@
               }
             },
             {
-              "name": "action",
-              "caption": "Aktionsvariable",
-              "width": "180px",
+              "name": "instance",
+              "caption": "Aktorinstanz",
+              "width": "240px",
               "add": 0,
               "edit": {
-                "type": "SelectVariable"
-              }
-            },
-            {
-              "name": "feedback",
-              "caption": "Rückmeldung",
-              "width": "180px",
-              "add": 0,
-              "edit": {
-                "type": "SelectVariable"
+                "type": "SelectInstance"
               }
             },
             {
@@ -317,14 +294,9 @@
       "caption": "Lamellendach",
       "items": [
         {
-          "type": "SelectVariable",
-          "name": "RoofAction",
-          "caption": "Aktionsvariable"
-        },
-        {
-          "type": "SelectVariable",
-          "name": "RoofFeedback",
-          "caption": "Rückmeldung"
+          "type": "SelectInstance",
+          "name": "RoofInstance",
+          "caption": "Lamellendach (Aktorinstanz)"
         },
         {
           "type": "CheckBox",
@@ -362,20 +334,8 @@
       "caption": "Regenschutz",
       "items": [
         {
-          "type": "NumberSpinner",
-          "name": "WinterDry",
-          "caption": "Winter: trocken (Minuten)",
-          "minimum": 15,
-          "maximum": 1440,
-          "stepSize": 15
-        },
-        {
-          "type": "NumberSpinner",
-          "name": "SummerDry",
-          "caption": "Sommer: trocken (Minuten)",
-          "minimum": 15,
-          "maximum": 1440,
-          "stepSize": 15
+          "type": "Label",
+          "caption": "Regenfreigabe wird im WebFront je Betriebsmodus eingestellt (15-Minuten-Schritte)."
         }
       ]
     }

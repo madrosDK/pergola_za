@@ -10,6 +10,16 @@
           "caption": "Versorgungsaktor (Instanz)"
         },
         {
+          "type": "SelectVariable",
+          "name": "Supply",
+          "caption": "Versorgung Schaltvariable (nur bei nicht eindeutiger Erkennung)"
+        },
+        {
+          "type": "SelectVariable",
+          "name": "SupplyFeedback",
+          "caption": "Versorgung Rückmeldung (optional)"
+        },
+        {
           "type": "NumberSpinner",
           "name": "SupplyDelay",
           "caption": "Vorlauf (Sekunden)",
@@ -287,16 +297,6 @@
         {
           "type": "Label",
           "caption": "Regenfreigabe wird im WebFront je Betriebsmodus eingestellt (15-Minuten-Schritte)."
-        }
-      ]
-    },
-    {
-      "type": "ExpansionPanel",
-      "caption": "Visualisierung",
-      "items": [
-        {
-          "type": "Label",
-          "caption": "Antriebe werden als native WebFront-Bedienelemente angezeigt. Schriftart und Größe folgen der Visualisierung."
         }
       ]
     }

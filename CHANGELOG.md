@@ -1,3 +1,10 @@
+## v1.0.11
+
+- Direkter manueller Modulaufruf aus den WebFront-Aktionsskripten.
+- XComfort: externe Positionsrückmeldung sowie Ausgangsstatus und Sperrgrund anzeigen, sofern vorhanden.
+- Versorgung: optionale eindeutige Schalt- und Rückmeldevariable als Rückfalllösung; keine Fahrt ohne bestätigte Versorgung.
+- Leeren Visualisierungsbereich aus dem Formular entfernt.
+
 ## v1.0.10
 
 - Native Bedienung je Antrieb in direkt untergeordneten Dummy-Instanzen statt passiver HTML-Übersicht.

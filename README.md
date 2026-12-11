@@ -14,7 +14,7 @@ Alle Antriebe werden in einer Liste gepflegt. Funktion 1 (Kälteschutz), Funktio
 Die Temperaturhysterese ist im Konfigurationsformular unter „Winterfunktion – Hysterese“ einstellbar (±0,1 bis ±10,0 °C, Standard ±0,5 °C). Sie gilt für alle drei Temperatursollwerte im Winter sowie für die Simulation.
 
 ### Visualisierung
-Die Antriebsübersicht verwendet Tahoma (Standard 12 px, 8–30 px). Native WebFront-Bedienelemente verwenden das WebFront-Design. Funktionsnamen sind im Formular einstellbar.
+Native WebFront-Bedienelemente verwenden das WebFront-Design. Funktionsnamen sind im Formular einstellbar.
 
 
 ### Antriebsbedienung

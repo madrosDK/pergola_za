@@ -1,3 +1,8 @@
+# Changelog
+
+## v1.0.9
+- Individuelle Funktionsnamen, Antriebsübersicht in Tahoma mit einstellbarer Schriftgröße, manuelle Antriebsbedienung.
+
 ## v1.0.8
 - Antriebsliste: gültige leere Liste statt null, kontrolliertes Laden normalisierter Zeilen und einmalige Übernahme alter Zuordnungen.
 - Fehlende oder null-Zellen werden typgerecht ergänzt.

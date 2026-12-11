@@ -41,8 +41,18 @@
     },
     {
       "type": "ExpansionPanel",
-      "caption": "Winterfunktion – Hysterese",
+      "caption": "Winterfunktionen",
       "items": [
+        {
+          "type": "ValidationTextBox",
+          "name": "Function1Name",
+          "caption": "Bezeichnung Funktion 1"
+        },
+        {
+          "type": "ValidationTextBox",
+          "name": "Function2Name",
+          "caption": "Bezeichnung Funktion 2"
+        },
         {
           "type": "NumberSpinner",
           "name": "Hysteresis",
@@ -277,6 +287,24 @@
         {
           "type": "Label",
           "caption": "Regenfreigabe wird im WebFront je Betriebsmodus eingestellt (15-Minuten-Schritte)."
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Visualisierung",
+      "items": [
+        {
+          "type": "NumberSpinner",
+          "name": "FontSize",
+          "caption": "Schriftgröße Antriebsübersicht (Tahoma)",
+          "minimum": 8,
+          "maximum": 30,
+          "suffix": " px"
+        },
+        {
+          "type": "Label",
+          "caption": "Native WebFront-Bedienelemente verwenden die Schrift des WebFront-Designs."
         }
       ]
     }

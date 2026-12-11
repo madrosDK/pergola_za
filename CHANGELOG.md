@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.4
+- Weiße Ko-fi- und PayPal-Logos links in den eingebetteten Unterstützungsbadges ergänzt.
+
 ## v1.0.3
 - XComfort Shutter über TSA_MoveShutter und reale Positionsvariable integriert.
 - Unterstützungs- und Lizenzbadges im Formular sowie GitHub Funding ergänzt.

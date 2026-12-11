@@ -1,3 +1,11 @@
+## v1.0.7
+- Temperaturhysterese im Konfigurationsformular einstellbar (0,1–10,0 °C, Standard ±0,5 °C). Gilt für beide Winterfunktionen und die Simulation.
+
+## v1.0.6
+- Gemeinsame Antriebsliste mit frei kombinierbaren Funktionen, individuellen Positionen und Regenschutz je Saison.
+- Übernahme bisheriger Innen-/Außenmarkisen und Lamellendach.
+- Kälteschutz hat bei Doppelzuordnung Vorrang.
+
 # Changelog
 
 ## v1.0.5

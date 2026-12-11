@@ -41,7 +41,27 @@
     },
     {
       "type": "ExpansionPanel",
-      "caption": "Innenmarkisen",
+      "caption": "Winterfunktion – Hysterese",
+      "items": [
+        {
+          "type": "NumberSpinner",
+          "name": "Hysteresis",
+          "caption": "Temperaturhysterese (±)",
+          "digits": 1,
+          "minimum": 0.1,
+          "maximum": 10,
+          "stepSize": 0.1,
+          "suffix": " °C"
+        },
+        {
+          "type": "Label",
+          "caption": "Gilt für Solltemperatur innen 1, außen und innen 2. Beispiel: 0,5 °C = Schaltgrenzen Sollwert ±0,5 °C."
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Antriebe – Funktionszuordnung",
       "items": [
         {
           "type": "Label",
@@ -49,8 +69,8 @@
         },
         {
           "type": "List",
-          "name": "Inside",
-          "caption": "Innenmarkisen",
+          "name": "Devices",
+          "caption": "Markisen, Lamellen und weitere Antriebe",
           "add": true,
           "delete": true,
           "rowCount": 6,
@@ -92,8 +112,17 @@
               }
             },
             {
+              "name": "thermal",
+              "caption": "Funktion 1",
+              "width": "100px",
+              "add": false,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
               "name": "open",
-              "caption": "Auf",
+              "caption": "F1 Auf",
               "width": "65px",
               "add": 0,
               "edit": {
@@ -104,7 +133,7 @@
             },
             {
               "name": "closed",
-              "caption": "Zu",
+              "caption": "F1 Zu",
               "width": "65px",
               "add": 100,
               "edit": {
@@ -114,8 +143,59 @@
               }
             },
             {
-              "name": "summer",
+              "name": "vent",
+              "caption": "Funktion 2",
+              "width": "85px",
+              "add": false,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "ventOpen",
+              "caption": "F2 Auf",
+              "width": "65px",
+              "add": 0,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "ventClosed",
+              "caption": "F2 Zu",
+              "width": "65px",
+              "add": 100,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "timed",
               "caption": "Sommer",
+              "width": "90px",
+              "add": false,
+              "edit": {
+                "type": "CheckBox"
+              }
+            },
+            {
+              "name": "summerOpen",
+              "caption": "S Auf",
+              "width": "65px",
+              "add": 0,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            {
+              "name": "summer",
+              "caption": "S Zu",
               "width": "75px",
               "add": 95,
               "edit": {
@@ -125,30 +205,32 @@
               }
             },
             {
-              "name": "thermal",
-              "caption": "Wärmeschutz",
+              "name": "rainWinter",
+              "caption": "Regen Winter",
               "width": "100px",
-              "add": false,
-              "edit": {
-                "type": "CheckBox"
-              }
-            },
-            {
-              "name": "vent",
-              "caption": "Lüftung",
-              "width": "85px",
               "add": true,
               "edit": {
                 "type": "CheckBox"
               }
             },
             {
-              "name": "timed",
-              "caption": "Sommerzeit",
-              "width": "90px",
+              "name": "rainSummer",
+              "caption": "Regen Sommer",
+              "width": "100px",
               "add": true,
               "edit": {
                 "type": "CheckBox"
+              }
+            },
+            {
+              "name": "rain",
+              "caption": "Regen Pos.",
+              "width": "65px",
+              "add": 100,
+              "edit": {
+                "type": "NumberSpinner",
+                "minimum": 0,
+                "maximum": 100
               }
             },
             {
@@ -166,178 +248,7 @@
         },
         {
           "type": "Label",
-          "caption": "Süd: Wärmeschutz aktiv, Lüftung aus. Auf/Zu: Werte 0 und 1 verwenden."
-        }
-      ]
-    },
-    {
-      "type": "ExpansionPanel",
-      "caption": "Außenmarkisen",
-      "items": [
-        {
-          "type": "Label",
-          "caption": "XComfort: xcomfort shutter-Instanz auswählen (Nur Auf/Zu deaktivieren). Shelly: Rollladeninstanz direkt auswählen. Positionen 0–100 %."
-        },
-        {
-          "type": "List",
-          "name": "Outside",
-          "caption": "Außenmarkisen",
-          "add": true,
-          "delete": true,
-          "rowCount": 6,
-          "columns": [
-            {
-              "name": "name",
-              "caption": "Name",
-              "width": "130px",
-              "add": "Markise",
-              "edit": {
-                "type": "ValidationTextBox"
-              }
-            },
-            {
-              "name": "enabled",
-              "caption": "Aktiv",
-              "width": "60px",
-              "add": true,
-              "edit": {
-                "type": "CheckBox"
-              }
-            },
-            {
-              "name": "instance",
-              "caption": "Shutter-/Aktorinstanz",
-              "width": "240px",
-              "add": 0,
-              "edit": {
-                "type": "SelectInstance"
-              }
-            },
-            {
-              "name": "binary",
-              "caption": "Nur Auf/Zu",
-              "width": "90px",
-              "add": false,
-              "edit": {
-                "type": "CheckBox"
-              }
-            },
-            {
-              "name": "open",
-              "caption": "Auf",
-              "width": "65px",
-              "add": 0,
-              "edit": {
-                "type": "NumberSpinner",
-                "minimum": 0,
-                "maximum": 100
-              }
-            },
-            {
-              "name": "closed",
-              "caption": "Zu",
-              "width": "65px",
-              "add": 100,
-              "edit": {
-                "type": "NumberSpinner",
-                "minimum": 0,
-                "maximum": 100
-              }
-            },
-            {
-              "name": "summer",
-              "caption": "Sommer",
-              "width": "75px",
-              "add": 95,
-              "edit": {
-                "type": "NumberSpinner",
-                "minimum": 0,
-                "maximum": 100
-              }
-            },
-            {
-              "name": "thermal",
-              "caption": "Wärmeschutz",
-              "width": "100px",
-              "add": true,
-              "edit": {
-                "type": "CheckBox"
-              }
-            },
-            {
-              "name": "vent",
-              "caption": "Lüftung",
-              "width": "85px",
-              "add": false,
-              "edit": {
-                "type": "CheckBox"
-              }
-            },
-            {
-              "name": "timed",
-              "caption": "Sommerzeit",
-              "width": "90px",
-              "add": false,
-              "edit": {
-                "type": "CheckBox"
-              }
-            },
-            {
-              "name": "timeout",
-              "caption": "Fahrzeit (s)",
-              "width": "100px",
-              "add": 120,
-              "edit": {
-                "type": "NumberSpinner",
-                "minimum": 15,
-                "maximum": 600
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "ExpansionPanel",
-      "caption": "Lamellendach",
-      "items": [
-        {
-          "type": "Label",
-          "caption": "XComfort: xcomfort shutter-Instanz auswählen, Nur Auf/Zu deaktivieren."
-        },
-        {
-          "type": "SelectInstance",
-          "name": "RoofInstance",
-          "caption": "Lamellendach (Aktorinstanz)"
-        },
-        {
-          "type": "CheckBox",
-          "name": "RoofBinary",
-          "caption": "Nur Auf/Zu"
-        },
-        {
-          "type": "NumberSpinner",
-          "name": "RoofOpen",
-          "caption": "Wert geöffnet",
-          "minimum": 0,
-          "maximum": 100,
-          "stepSize": 1
-        },
-        {
-          "type": "NumberSpinner",
-          "name": "RoofClosed",
-          "caption": "Wert geschlossen",
-          "minimum": 0,
-          "maximum": 100,
-          "stepSize": 1
-        },
-        {
-          "type": "NumberSpinner",
-          "name": "RoofTimeout",
-          "caption": "Fahrzeit (s)",
-          "minimum": 15,
-          "maximum": 600,
-          "stepSize": 1
+          "caption": "Bei beiden Winterfunktionen hat Kälteschutz Vorrang; sonst Funktion 2. Regen hat Vorrang. Auf/Zu: Werte 0 und 1 verwenden. Bestehende Geräte werden beim Öffnen übernommen; bitte speichern."
         }
       ]
     },

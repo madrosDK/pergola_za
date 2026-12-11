@@ -13,3 +13,9 @@ $c=['inside'=>15,'outside'=>5,'vent'=>22,'close'=>32400,'open'=>72000,'winter'=>
 [$t,$w,$s]=Pergola::Plan(2,24,10,false,$now+60+1800,[1=>100,2=>100,3=>100],$d,$c,$s);check(!$s['lock']&&$t==$p,'Restore snapshot');
 [$t,$w,$s]=Pergola::Plan(1,24,0,true,$now,$p,$d,$c,[]);check(count($t)===2&&!isset($t[2]),'Winter rain leaves outside');
 [$t,$w,$s]=Pergola::Plan(1,24,0,false,$now+60,$p,$d,$c,$s);[$t,$w,$s]=Pergola::Plan(1,24,0,true,$now+120,$p,$d,$c,$s);check($s['dry']===0,'New rain resets delay');
+$c['hysteresis']=1.5;
+[$t,$w,$s]=Pergola::Plan(1,14,4,false,$now,$p,$d,$c,['thermal'=>false,'vent'=>false]);check($s['thermal']===false,'Custom hysteresis holds function 1');
+[$t,$w,$s]=Pergola::Plan(1,13.5,4,false,$now,$p,$d,$c,$s);check($s['thermal']===true,'Custom hysteresis closes function 1');
+[$t,$w,$s]=Pergola::Plan(1,24,6,false,$now,$p,$d,$c,$s);check($s['thermal']===true&&$s['vent']===true,'Custom hysteresis outside holds, ventilation opens');
+[$t,$w,$s]=Pergola::Plan(1,21,6.5,false,$now,$p,$d,$c,$s);check($s['thermal']===false&&$s['vent']===true,'Custom hysteresis releases function 1, holds function 2');
+[$t,$w,$s]=Pergola::Plan(1,20.5,7,false,$now,$p,$d,$c,$s);check($s['vent']===false,'Custom hysteresis closes function 2');

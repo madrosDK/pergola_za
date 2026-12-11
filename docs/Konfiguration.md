@@ -16,3 +16,9 @@ Für positionsgenaue XComfort-Antriebe die Bibliothek https://github.com/madrosD
 
 ## Quellcode, Lizenz und Unterstützung
 Am Ende des Formulars befindet sich der standardmäßig eingeklappte Bereich „Quellcode und Lizenz ...“, gefolgt von „Entwicklung unterstützen ...“ (standardmäßig ausgeklappt) mit Ko-fi- und PayPal-Badges.
+
+
+### Antriebsliste ab v1.0.6
+Alle Antriebe werden in einer Liste gepflegt. Funktion 1 (Kälteschutz), Funktion 2 (Belüftung), Sommer und Regenschutz je Saison sind unabhängig aktivierbar. Je Funktion sind eigene Zielpositionen einstellbar. Bei Doppelzuordnung hat aktiver Kälteschutz Vorrang, ansonsten Funktion 2. Alte Gruppen werden bis zum Speichern der neuen Liste übernommen.
+
+Die Temperaturhysterese ist im Konfigurationsformular unter „Winterfunktion – Hysterese“ einstellbar (±0,1 bis ±10,0 °C, Standard ±0,5 °C). Sie gilt für alle drei Temperatursollwerte im Winter sowie für die Simulation.

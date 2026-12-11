@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.5
+- Unterstützungsbereich ans Ende des Konfigurationsformulars verschoben; standardmäßig ausgeklappt.
+- Quellcode- und Lizenzbereich bleibt direkt darüber, standardmäßig eingeklappt.
+
 ## v1.0.4
 - Weiße Ko-fi- und PayPal-Logos links in den eingebetteten Unterstützungsbadges ergänzt.
 

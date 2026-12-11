@@ -13,3 +13,6 @@ Aktorinstanzen auswählen. Eindeutige schaltbare Boolean-Statusvariablen oder nu
 
 ## XComfort Shutter
 Für positionsgenaue XComfort-Antriebe die Bibliothek https://github.com/madrosDK/ShutterActuator_xcomfort installieren und die kalibrierte xcomfort shutter-Instanz wählen. Nur Auf/Zu deaktivieren. Die tatsächliche ReceiverVariable wird als Rückmeldung verwendet, nicht die symbolische Position. Offen, geschlossen und Sommerposition pro Markise einstellen. Regen verwendet die konfigurierte geschlossene Position. Shelly bleibt unabhängig nutzbar.
+
+## Quellcode, Lizenz und Unterstützung
+Am Ende des Formulars befindet sich der standardmäßig eingeklappte Bereich „Quellcode und Lizenz ...“, gefolgt von „Entwicklung unterstützen ...“ (standardmäßig ausgeklappt) mit Ko-fi- und PayPal-Badges.

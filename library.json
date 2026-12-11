@@ -2,11 +2,11 @@
   "id": "{C2668110-3B5E-4B91-A0D8-3792783DD131}",
   "author": "madrosDK",
   "name": "Belüftungssteuerung Pergola",
-  "url": "",
+  "url": "https://github.com/madrosDK/pergola_za",
   "compatibility": {
     "version": "7.0"
   },
-  "version": "1.0.2",
-  "build": 3,
-  "date": 1796983120
+  "version": "1.0.3",
+  "build": 4,
+  "date": 1796987854
 }

@@ -2,6 +2,32 @@
   "elements": [
     {
       "type": "ExpansionPanel",
+      "caption": "Entwicklung unterstützen ...",
+      "expanded": true,
+      "items": [
+        {
+          "type": "Label",
+          "caption": "Wenn dir meine Module gefallen und du die Weiterentwicklung unterstützen möchtest, freue ich mich über eine freiwillige Unterstützung."
+        },
+        {
+          "type": "RowLayout",
+          "items": [
+            {
+              "type": "Image",
+              "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODkiIGhlaWdodD0iMjgiIHJvbGU9ImltZyI+PHRpdGxlPktPLUZJOiBVTlRFUlNUw5xUWkVOPC90aXRsZT48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iMjgiIGZpbGw9IiM1NTUiLz48cmVjdCB4PSI2NCIgd2lkdGg9IjEyNSIgaGVpZ2h0PSIyOCIgZmlsbD0iI0ZGNUU1QiIvPjxnIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJWZXJkYW5hLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMSI+PHRleHQgeD0iMzIuMCIgeT0iMTgiPktPLUZJPC90ZXh0Pjx0ZXh0IHg9IjEyNi41IiB5PSIxOCIgZm9udC13ZWlnaHQ9ImJvbGQiPlVOVEVSU1TDnFRaRU48L3RleHQ+PC9nPjwvc3ZnPg==",
+              "onClick": "echo 'https://ko-fi.com/madrosdk';"
+            },
+            {
+              "type": "Image",
+              "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDEiIGhlaWdodD0iMjgiIHJvbGU9ImltZyI+PHRpdGxlPlBBWVBBTDogVU5URVJTVMOcVFpFTjwvdGl0bGU+PHJlY3Qgd2lkdGg9Ijc2IiBoZWlnaHQ9IjI4IiBmaWxsPSIjNTU1Ii8+PHJlY3QgeD0iNzYiIHdpZHRoPSIxMjUiIGhlaWdodD0iMjgiIGZpbGw9IiMwMDMwODciLz48ZyBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVmVyZGFuYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgbGV0dGVyLXNwYWNpbmc9IjEiPjx0ZXh0IHg9IjM4LjAiIHk9IjE4Ij5QQVlQQUw8L3RleHQ+PHRleHQgeD0iMTM4LjUiIHk9IjE4IiBmb250LXdlaWdodD0iYm9sZCI+VU5URVJTVMOcVFpFTjwvdGV4dD48L2c+PC9zdmc+",
+              "onClick": "echo 'https://paypal.me/madrosdk';"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
       "caption": "Versorgung und Sensoren",
       "items": [
         {
@@ -44,6 +70,10 @@
       "caption": "Innenmarkisen",
       "items": [
         {
+          "type": "Label",
+          "caption": "XComfort: xcomfort shutter-Instanz auswählen (Nur Auf/Zu deaktivieren). Shelly: Rollladeninstanz direkt auswählen. Positionen 0–100 %."
+        },
+        {
           "type": "List",
           "name": "Inside",
           "caption": "Innenmarkisen",
@@ -71,7 +101,7 @@
             },
             {
               "name": "instance",
-              "caption": "Aktorinstanz",
+              "caption": "Shutter-/Aktorinstanz",
               "width": "240px",
               "add": 0,
               "edit": {
@@ -171,6 +201,10 @@
       "caption": "Außenmarkisen",
       "items": [
         {
+          "type": "Label",
+          "caption": "XComfort: xcomfort shutter-Instanz auswählen (Nur Auf/Zu deaktivieren). Shelly: Rollladeninstanz direkt auswählen. Positionen 0–100 %."
+        },
+        {
           "type": "List",
           "name": "Outside",
           "caption": "Außenmarkisen",
@@ -198,7 +232,7 @@
             },
             {
               "name": "instance",
-              "caption": "Aktorinstanz",
+              "caption": "Shutter-/Aktorinstanz",
               "width": "240px",
               "add": 0,
               "edit": {
@@ -293,6 +327,10 @@
       "type": "ExpansionPanel",
       "caption": "Lamellendach",
       "items": [
+        {
+          "type": "Label",
+          "caption": "XComfort: xcomfort shutter-Instanz auswählen, Nur Auf/Zu deaktivieren."
+        },
         {
           "type": "SelectInstance",
           "name": "RoofInstance",
@@ -454,6 +492,33 @@
             }
           ],
           "values": []
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Quellcode und Lizenz ...",
+      "expanded": false,
+      "items": [
+        {
+          "type": "Label",
+          "caption": "Die Software ist für die nicht kommerzielle Nutzung kostenlos.",
+          "bold": true
+        },
+        {
+          "type": "RowLayout",
+          "items": [
+            {
+              "type": "Image",
+              "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTYiIGhlaWdodD0iMjgiIHJvbGU9ImltZyI+PHRpdGxlPkdJVEhVQjogQE1BRFJPU0RLPC90aXRsZT48cmVjdCB3aWR0aD0iODciIGhlaWdodD0iMjgiIGZpbGw9IiM1NTUiLz48cmVjdCB4PSI4NyIgd2lkdGg9IjEwOSIgaGVpZ2h0PSIyOCIgZmlsbD0iIzE4MTcxNyIvPjxnIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJWZXJkYW5hLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMSI+PHRleHQgeD0iNDMuNSIgeT0iMTgiPkdJVEhVQjwvdGV4dD48dGV4dCB4PSIxNDEuNSIgeT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIj5ATUFEUk9TREs8L3RleHQ+PC9nPjwvc3ZnPg==",
+              "onClick": "echo 'https://github.com/madrosDK/pergola_za';"
+            },
+            {
+              "type": "Image",
+              "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjkiIGhlaWdodD0iMjgiIHJvbGU9ImltZyI+PHRpdGxlPkxJQ0VOU0U6IENDIEJZLU5DLVNBIDQuMDwvdGl0bGU+PHJlY3Qgd2lkdGg9IjkyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjNTU1Ii8+PHJlY3QgeD0iOTIiIHdpZHRoPSIxMzciIGhlaWdodD0iMjgiIGZpbGw9IiNFRjk0MjEiLz48ZyBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iVmVyZGFuYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgbGV0dGVyLXNwYWNpbmc9IjEiPjx0ZXh0IHg9IjQ2LjAiIHk9IjE4Ij5MSUNFTlNFPC90ZXh0Pjx0ZXh0IHg9IjE2MC41IiB5PSIxOCIgZm9udC13ZWlnaHQ9ImJvbGQiPkNDIEJZLU5DLVNBIDQuMDwvdGV4dD48L2c+PC9zdmc+",
+              "onClick": "echo 'https://creativecommons.org/licenses/by-nc-sa/4.0/';"
+            }
+          ]
         }
       ]
     }

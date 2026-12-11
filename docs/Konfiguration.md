@@ -10,3 +10,6 @@ Keine Windschutzfunktion; vorhandene hardwareseitige Schutzfunktionen und Herste
 
 ## Ab v1.0.1
 Aktorinstanzen auswählen. Eindeutige schaltbare Boolean-Statusvariablen oder numerische Positionsvariablen werden erkannt. Mehrdeutige Instanzen werden nicht angesteuert. Für reine Fahrbefehlsaktoren ohne Positionsrückmeldung ist eine Shutter-Control-Instanz mit Position erforderlich. Regenfreigabe im WebFront je Saison in 15-Minuten-Schritten. Alte Variablenzuordnungen bleiben bis zur Auswahl einer Instanz erhalten.
+
+## XComfort Shutter
+Für positionsgenaue XComfort-Antriebe die Bibliothek https://github.com/madrosDK/ShutterActuator_xcomfort installieren und die kalibrierte xcomfort shutter-Instanz wählen. Nur Auf/Zu deaktivieren. Die tatsächliche ReceiverVariable wird als Rückmeldung verwendet, nicht die symbolische Position. Offen, geschlossen und Sommerposition pro Markise einstellen. Regen verwendet die konfigurierte geschlossene Position. Shelly bleibt unabhängig nutzbar.

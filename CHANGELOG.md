@@ -1,3 +1,7 @@
+## v1.0.8
+- Antriebsliste: gültige leere Liste statt null, kontrolliertes Laden normalisierter Zeilen und einmalige Übernahme alter Zuordnungen.
+- Fehlende oder null-Zellen werden typgerecht ergänzt.
+
 ## v1.0.7
 - Temperaturhysterese im Konfigurationsformular einstellbar (0,1–10,0 °C, Standard ±0,5 °C). Gilt für beide Winterfunktionen und die Simulation.
 

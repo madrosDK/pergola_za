@@ -243,8 +243,26 @@
                 "minimum": 15,
                 "maximum": 600
               }
+            },
+            {
+              "name": "action",
+              "caption": "action",
+              "width": "80px",
+              "visible": false,
+              "save": true,
+              "add": 0
+            },
+            {
+              "name": "feedback",
+              "caption": "feedback",
+              "width": "80px",
+              "visible": false,
+              "save": true,
+              "add": 0
             }
-          ]
+          ],
+          "loadValuesFromConfiguration": false,
+          "values": []
         },
         {
           "type": "Label",

@@ -1,4 +1,7 @@
 # Changelog
+
+## v1.0.2
+- Autorenangabe in den Bibliotheksmetadaten auf madrosDK korrigiert.
 ## 1.0.0 (Build 1)
 - Erstversion mit Winter-/Sommerbetrieb, Regensperre und Positionswiederherstellung.
 - Versorgungsprüfung, Aktorüberwachung, Konfigurationssimulation und CLI-Logiktests.

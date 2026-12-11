@@ -26,3 +26,6 @@ Die Temperaturhysterese ist im Konfigurationsformular unter „Winterfunktion �
 
 ### Antriebsbedienung
 Je Antrieb wird eine direkt untergeordnete Dummy-Instanz mit nativen Bedienelementen erstellt. XComfort verwendet TSA_Up, TSA_Down, TSA_Stop, TSA_MoveShutter und TSA_Level. Die Rückmeldung wird zusätzlich als Link angezeigt. Die Schrift folgt der Visualisierung. Vor Fahrbefehlen wird die Versorgung geprüft.
+
+### Regen und manuelle Fahrt ab v1.0.12
+Ohne zugeordneten Regensensor ist der Regenschutz deaktiviert; die vorherige Regensperre wird verworfen. Bei einer zugeordneten, aber ungültigen Regenvariable bleibt der Schutz aktiv und der Fehler wird angezeigt. Bei XComfort wird die kalibrierte Fahrzeit durch TSA_MoveShutter berechnet. Die angezeigte Istposition ist die ReceiverVariable. Eine hardwareseitige Windsperre wird nicht aufgehoben.

@@ -289,16 +289,6 @@
           "caption": "Bei beiden Winterfunktionen hat Kälteschutz Vorrang; sonst Funktion 2. Regen hat Vorrang. Auf/Zu: Werte 0 und 1 verwenden. Bestehende Geräte werden beim Öffnen übernommen; bitte speichern."
         }
       ]
-    },
-    {
-      "type": "ExpansionPanel",
-      "caption": "Regenschutz",
-      "items": [
-        {
-          "type": "Label",
-          "caption": "Regenfreigabe wird im WebFront je Betriebsmodus eingestellt (15-Minuten-Schritte)."
-        }
-      ]
     }
   ],
   "actions": [

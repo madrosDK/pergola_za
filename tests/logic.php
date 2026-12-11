@@ -25,3 +25,10 @@ check(count($r)===1&&$r[0]['instance']===12345&&$r[0]['vent']===true&&$r[0]['ope
 $form=json_decode(file_get_contents(__DIR__.'/../Pergola/form.json'),true);foreach($form['elements'] as $panel)foreach($panel['items']??[] as $item)if(($item['name']??'')==='Devices')$list=$item;
 check($list['loadValuesFromConfiguration']===false&&$list['values']===[],'List uses explicit array');
 check(count(array_diff(array_column($list['columns'],'name'),array_keys($r[0])))===0,'All device columns initialized');
+check(Pergola::DecodeRain(0,null,false)===false && Pergola::DecodeRain(0,null,true)===false,'Unconfigured rain sensor disabled');
+check(Pergola::DecodeRain(123,null,false)===null,'Configured missing sensor fault');
+check(Pergola::DecodeRain(123,true,false)===true && Pergola::DecodeRain(123,true,true)===false,'Rain inversion');
+$s=Pergola::ClearRainState(['lock'=>true,'dry'=>10,'snapshot'=>[1=>30],'restore'=>[1=>40],'thermal'=>true]);
+check($s===['thermal'=>true],'Clear stale rain state without restoring invalid snapshot');
+[$t,$w,$s,$status]=Pergola::Plan(2,24,10,null,$now,$p,$d,$c,[]);check($s['lock'] && str_contains($status,'nicht verfügbar'),'Sensor fault uses protective state');
+[$t,$w,$s,$status]=Pergola::Plan(2,24,10,Pergola::DecodeRain(0,null,false),$now,$p,$d,$c,Pergola::ClearRainState($s));check(!$s['lock']&&$t==[1=>95],'No sensor does not block summer automation');

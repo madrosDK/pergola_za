@@ -1,3 +1,11 @@
+## v1.0.12
+
+- Nicht konfigurierter Regensensor deaktiviert den Regenschutz; alte Regensperre und Regen-Snapshot werden verworfen.
+- Ungültige konfigurierte Regenvariable wird als Sensorfehler angezeigt; Schutz bleibt aktiv.
+- Manuelle Fahrbefehle melden Ziel und tatsächliche Rückmeldung, ohne eine erfolgreiche Fahrt vorzutäuschen.
+- XComfort verwendet weiterhin die kalibrierten Fahrzeiten über TSA_MoveShutter und die ReceiverVariable.
+- Leeren Regenschutzbereich aus dem Formular entfernt.
+
 ## v1.0.11
 
 - Direkter manueller Modulaufruf aus den WebFront-Aktionsskripten.
